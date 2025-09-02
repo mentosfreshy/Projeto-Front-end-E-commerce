@@ -1,0 +1,26 @@
+[
+  {
+    "nome": "Fertilizante Líquido NPK",
+    "preco": 39.90,
+    "imagem": "images/fert2.jpg",
+    "descricao": "Fertilizante completo com Nitrogênio, Fósforo e Potássio.",
+    "material": "Líquido concentrado",
+    "dimensoes": "Frasco de 1 litro"
+  },
+  {
+    "nome": "Fertilizante para Flores",
+    "preco": 29.90,
+    "imagem": "images/fert2.jpg",
+    "descricao": "Ideal para estimular a floração de plantas ornamentais.",
+    "material": "Granulado solúvel",
+    "dimensoes": "Embalagem de 500g"
+  },
+  {
+    "nome": "Fertilizante para Folhagens",
+    "preco": 34.90,
+    "imagem": "images/fert2.jpg",
+    "descricao": "Fertilizante balanceado para plantas de folhas verdes.",
+    "material": "Líquido concentrado",
+    "dimensoes": "Frasco de 1 litro"
+  }
+]

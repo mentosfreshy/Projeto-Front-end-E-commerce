@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro - Loja Virtual</title>
+    <link rel="stylesheet" href="css/register.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <nav>
+        <h3><a class="brand" href="index.html"><strong>GROW</strong><small>in</small></a></h3>
+    </nav>
+
+    <div class="container">
+        <h1>Cadastro</h1>
+        <form id="registerForm" novalidate>
+            <div class="form-group">
+                <label for="name">Nome:</label>
+                <input type="text" id="name" name="name" placeholder="" />
+                <div id="nameError" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" placeholder="" />
+                <div id="emailError" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Endereço:</label>
+                <input type="text" id="address" name="address" placeholder="Rua, nº, complemento" />
+                <div id="addressError" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha:</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="" />
+                    <i class="fa-solid fa-eye fa-fw toggle-password" data-target="password"></i>
+                </div>
+                <div id="passwordError" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirme a Senha:</label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="" />
+                    <i class="fa-solid fa-eye fa-fw toggle-password" data-target="confirmPassword"></i>
+                </div>
+                <div id="confirmPasswordError" class="error-message"></div>
+            </div>
+
+            <button type="submit">Cadastrar</button>
+            <div id="successMessage" class="success-message"></div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('addressError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+            document.getElementById('confirmPasswordError').textContent = '';
+            document.getElementById('successMessage').textContent = '';
+
+
+            ['name', 'email', 'address', 'password', 'confirmPassword'].forEach(id => {
+                document.getElementById(id).classList.remove('error');
+            });
+
+
+            let name = document.getElementById('name').value.trim();
+            let email = document.getElementById('email').value.trim();
+            let address = document.getElementById('address').value.trim();
+            let password = document.getElementById('password').value.trim();
+            let confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+            let formIsValid = true;
+
+            if (!name) {
+                document.getElementById('nameError').textContent = 'O campo nome é obrigatório.';
+                document.getElementById('name').classList.add('error');
+                formIsValid = false;
+            }
+
+            if (!email) {
+                document.getElementById('emailError').textContent = 'O campo e-mail é obrigatório.';
+                document.getElementById('email').classList.add('error');
+                formIsValid = false;
+            } else if (!validateEmail(email)) {
+                document.getElementById('emailError').textContent = 'Por favor, insira um e-mail válido.';
+                document.getElementById('email').classList.add('error');
+                formIsValid = false;
+            }
+
+            if (!address) {
+                document.getElementById('addressError').textContent = 'O endereço é obrigatório.';
+                document.getElementById('address').classList.add('error');
+                formIsValid = false;
+            }
+
+            if (!password) {
+                document.getElementById('passwordError').textContent = 'A senha é obrigatória.';
+                document.getElementById('password').classList.add('error');
+                formIsValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'A senha deve ter no mínimo 6 caracteres.';
+                document.getElementById('password').classList.add('error');
+                formIsValid = false;
+            }
+
+            if (!confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'Por favor, confirme sua senha.';
+                document.getElementById('confirmPassword').classList.add('error');
+                formIsValid = false;
+            } else if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'As senhas não coincidem.';
+                document.getElementById('confirmPassword').classList.add('error');
+                formIsValid = false;
+            }
+
+            if (formIsValid) {
+                document.getElementById('successMessage').textContent = 'Cadastro realizado com sucesso!';
+            }
+        });
+
+        function validateEmail(email) {
+            let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function () {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+    </script>
+</body>
+</html>

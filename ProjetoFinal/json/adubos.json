@@ -1,0 +1,26 @@
+[
+  {
+    "nome": "Solo Adubado",
+    "preco": 19.90,
+    "imagem": "images/solo.jpg",
+    "descricao": "Adubo orgânico para jardinagem.",
+    "material": "Orgânico",
+    "dimensoes": "Pacote de 5kg"
+  },
+  {
+    "nome": "Solo Adubado",
+    "preco": 19.90,
+    "imagem": "images/solo.jpg",
+    "descricao": "Adubo orgânico para jardinagem.",
+    "material": "Orgânico",
+    "dimensoes": "Pacote de 5kg"
+  },
+  {
+    "nome": "Solo Adubado",
+    "preco": 19.90,
+    "imagem": "images/solo.jpg",
+    "descricao": "Adubo orgânico para jardinagem.",
+    "material": "Orgânico",
+    "dimensoes": "Pacote de 5kg"
+  }
+]

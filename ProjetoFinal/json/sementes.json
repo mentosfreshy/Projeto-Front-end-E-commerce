@@ -1,0 +1,26 @@
+[
+  {
+    "nome": "Sementes de Girassol",
+    "preco": 9.90,
+    "imagem": "images/sementegira.jpg",
+    "descricao": "Pacote de sementes de girassol para plantio.",
+    "material": "Sementes tratadas",
+    "dimensoes": "Pacote de 50g"
+  },
+  {
+    "nome": "Sementes de Papoila",
+    "preco": 8.50,
+    "imagem": "images/sementepap.jpg",
+    "descricao": "Sementes de papoila com alta taxa de germinação.",
+    "material": "Sementes selecionadas",
+    "dimensoes": "Pacote de 50g"
+  },
+  {
+    "nome": "Sementes de Suculentas",
+    "preco": 12.00,
+    "imagem": "images/sementesuc.jpg",
+    "descricao": "Kit de sementes de várias espécies de suculentas.",
+    "material": "Sementes variadas",
+    "dimensoes": "Pacote de 30g"
+  }
+]

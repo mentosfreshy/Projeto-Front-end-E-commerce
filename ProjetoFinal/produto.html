@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detalhes do Produto</title>
+  <link rel="stylesheet" href="css/produto.css" />
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+<body>
+
+  <div class="content">
+    <nav>
+      <h3><a class="brand" href="index.html"><strong>GROW</strong><small>in</small></a></h3>
+      <ul>
+        <li>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Buscar" />
+            <button class="btn btn-outline-light" type="submit">Buscar</button>
+          </form>
+        </li>
+        <li><a href="carrinho.html" class="fa-solid fa-bag-shopping"></a></li>
+        <li><a href="login.html" class="fa-solid fa-user"></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="produto-container" style="margin-top: 25px;">
+    <div class="imagens-produto">
+      <img id="imagem-grande" src="" alt="Imagem do Produto">
+
+      <div class="miniaturas">
+        <img class="miniatura" src="" alt="Miniatura">
+        <img class="miniatura" src="images/boleto.jpg" alt="Miniatura">
+        <img class="miniatura" src="" alt="Miniatura">
+        <img class="miniatura" src="" alt="Miniatura">
+      </div>
+    </div>
+
+    <div class="detalhes-produto">
+      <h1 id="titulo-produto"></h1>
+      <p id="preco-produto" class="preco-produto"></p>
+
+      <button id="btn-adicionar-carrinho">Adicionar ao Carrinho</button>
+
+      <div class="calculo-frete">
+        <h3>Calcular Frete:</h3>
+        <input type="text" id="cep" placeholder="Digite seu CEP">
+        <button id="btn-calcular-frete">Calcular</button>
+        <p id="resultado-frete"></p>
+      </div>
+
+      <div class="formas-pagamento">
+        <h3>Formas de Pagamento:</h3>
+        <ul>
+          <li><img src="images/pix.png" alt="Pix"></li>
+          <li><img src="images/boleto.jpg" style="width: 45px;" alt="Boleto"></li>
+          <li><img src="images/cartao.png" alt="Cartão de Crédito"></li>
+        </ul>
+      </div>
+
+      <div id="descricao-produto" class="descricao-produto"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const produto = JSON.parse(localStorage.getItem("produtoSelecionado"));
+
+      if (produto) {
+        const imagemPrincipal = document.getElementById("imagem-grande");
+        const miniaturas = document.querySelectorAll(".miniatura");
+
+        imagemPrincipal.src = produto.imagem;
+        document.getElementById("titulo-produto").textContent = produto.nome;
+        document.getElementById("preco-produto").textContent =
+          produto.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+const imagensMiniaturas = [
+  produto.imagem,
+  "images/estufa3.webp",
+  "images/estufa3.webp",
+  "images/estufa3.webp"
+];
+
+miniaturas.forEach((img, i) => {
+  img.src = imagensMiniaturas[i];
+  img.addEventListener("click", () => {
+    imagemPrincipal.src = img.src;
+  });
+});
+
+
+        const descricaoHTML = `
+          <h3>Descrição do Produto</h3>
+          <p>${produto.descricao}</p>
+          <ul>
+            <li><strong>Material:</strong> ${produto.material || "Não informado"}</li>
+            <li><strong>Dimensões:</strong> ${produto.dimensoes || "Não informado"}</li>
+          </ul>
+        `;
+
+        document.getElementById("descricao-produto").innerHTML = descricaoHTML;
+
+        document.getElementById("btn-adicionar-carrinho").addEventListener("click", () => {
+          let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+          const itemExistente = carrinho.find(item => item.nome === produto.nome);
+          if (itemExistente) {
+            itemExistente.quantidade += 1;
+          } else {
+            carrinho.push({
+              nome: produto.nome,
+              preco: produto.preco,
+              img: produto.imagem,
+              quantidade: 1
+            });
+          }
+
+          localStorage.setItem("carrinho", JSON.stringify(carrinho));
+          alert(`${produto.nome} adicionado ao carrinho!`);
+        });
+      }
+    });
+
+    document.getElementById("btn-calcular-frete").addEventListener("click", () => {
+      const cep = document.getElementById("cep").value.trim();
+      const resultado = document.getElementById("resultado-frete");
+      const cepValido = /^\d{5}-\d{3}$/.test(cep);
+
+      if (!cepValido) {
+        resultado.textContent = "Por favor, digite um CEP válido no formato 00000-000.";
+        resultado.style.color = "red";
+        return;
+      }
+
+      resultado.textContent = "Frete estimado: R$ 20,00 (Entrega em até 5 dias úteis)";
+      resultado.style.color = "green";
+    });
+  </script>

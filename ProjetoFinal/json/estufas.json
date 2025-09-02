@@ -1,0 +1,50 @@
+[
+  {
+    "nome": "Estufa Pequena",
+    "preco": 299.90,
+    "imagem": "images/estufa.jpg",
+    "descricao": "Estufa ideal para pequenos cultivos.",
+    "material": "Estrutura metálica e lona plástica",
+    "dimensoes": "1,2m x 1,2m x 2,0m"
+  },
+  {
+    "nome": "Estufa Grande",
+    "preco": 399.90,
+    "imagem": "images/estufona.jpg",
+    "descricao": "Estufa ideal para grandes cultivos.",
+    "material": "Estrutura metálica e lona plástica reforçada",
+    "dimensoes": "2,4m x 2,4m x 2,0m"
+  },
+  {
+    "nome": "Estufa Pequena",
+    "preco": 299.90,
+    "imagem": "images/estufa.jpg",
+    "descricao": "Estufa ideal para pequenos cultivos.",
+    "material": "Estrutura metálica e lona plástica",
+    "dimensoes": "1,2m x 1,2m x 2,0m"
+  },
+  {
+    "nome": "Estufa Grande",
+    "preco": 399.90,
+    "imagem": "images/estufona.jpg",
+    "descricao": "Estufa ideal para grandes cultivos.",
+    "material": "Estrutura metálica e lona plástica reforçada",
+    "dimensoes": "2,4m x 2,4m x 2,0m"
+  },
+  {
+    "nome": "Estufa Pequena",
+    "preco": 299.90,
+    "imagem": "images/estufa.jpg",
+    "descricao": "Estufa ideal para pequenos cultivos.",
+    "material": "Estrutura metálica e lona plástica",
+    "dimensoes": "1,2m x 1,2m x 2,0m"
+  },
+  {
+    "nome": "Estufa Grande",
+    "preco": 399.90,
+    "imagem": "images/estufona.jpg",
+    "descricao": "Estufa ideal para grandes cultivos.",
+    "material": "Estrutura metálica e lona plástica reforçada",
+    "dimensoes": "2,4m x 2,4m x 2,0m"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "nome": "Kit de Gotejamento",
+    "preco": 79.90,
+    "imagem": "images/gotejador.webp",
+    "descricao": "Kit completo para irrigação por gotejamento.",
+    "material": "Plástico resistente",
+    "dimensoes": "Kit para área de até 10m²"
+  },
+  {
+    "nome": "Kit de Gotejamento",
+    "preco": 79.90,
+    "imagem": "images/gotejador.webp",
+    "descricao": "Kit completo para irrigação por gotejamento.",
+    "material": "Plástico resistente",
+    "dimensoes": "Kit para área de até 10m²"
+  },
+  {
+    "nome": "Kit de Gotejamento",
+    "preco": 79.90,
+    "imagem": "images/gotejador.webp",
+    "descricao": "Kit completo para irrigação por gotejamento.",
+    "material": "Plástico resistente",
+    "dimensoes": "Kit para área de até 10m²"
+  },
+  {
+    "nome": "Kit de Gotejamento",
+    "preco": 79.90,
+    "imagem": "images/gotejador.webp",
+    "descricao": "Kit completo para irrigação por gotejamento.",
+    "material": "Plástico resistente",
+    "dimensoes": "Kit para área de até 10m²"
+  }
+]
